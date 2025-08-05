@@ -5,7 +5,7 @@ import com.lifelibrarians.lifebookshelf.notification.domain.Notification;
 import com.lifelibrarians.lifebookshelf.notification.repository.NotificationRepository;
 import java.time.LocalDateTime;
 import java.util.List;
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

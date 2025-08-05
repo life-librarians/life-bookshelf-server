@@ -2,8 +2,8 @@ package com.lifelibrarians.lifebookshelf.interview.validate;
 
 import com.lifelibrarians.lifebookshelf.interview.dto.request.InterviewConversationCreateRequestDto;
 import com.lifelibrarians.lifebookshelf.interview.dto.request.InterviewConversationDto;
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 public class InterviewConversationCreateValidator implements
 		ConstraintValidator<InterviewConversationCreateValidation, InterviewConversationCreateRequestDto> {

@@ -1,8 +1,8 @@
 package com.lifelibrarians.lifebookshelf.member.validate;
 
 import com.lifelibrarians.lifebookshelf.member.dto.request.MemberProfileUpdateRequestDto;
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 public class MemberProfileUpdateValidator implements
 		ConstraintValidator<MemberProfileUpdateValidation, MemberProfileUpdateRequestDto> {

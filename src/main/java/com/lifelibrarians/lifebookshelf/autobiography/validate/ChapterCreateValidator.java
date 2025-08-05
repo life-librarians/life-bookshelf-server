@@ -5,8 +5,8 @@ import com.lifelibrarians.lifebookshelf.autobiography.dto.request.ChapterRequest
 import com.lifelibrarians.lifebookshelf.autobiography.dto.request.SubchapterRequestDto;
 import java.util.HashSet;
 import java.util.Set;
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 public class ChapterCreateValidator implements
 		ConstraintValidator<ChapterCreateValidation, ChapterCreateRequestDto> {

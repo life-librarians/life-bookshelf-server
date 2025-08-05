@@ -1,8 +1,8 @@
 package com.lifelibrarians.lifebookshelf.autobiography.validate;
 
 import com.lifelibrarians.lifebookshelf.autobiography.dto.request.AutobiographyUpdateRequestDto;
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 public class AutobiographyUpdateValidator implements
 		ConstraintValidator<AutobiographyUpdateValidation, AutobiographyUpdateRequestDto> {

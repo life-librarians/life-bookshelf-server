@@ -1,47 +1,52 @@
 package com.lifelibrarians.lifebookshelf.config;
 
-import com.amazonaws.auth.AWSStaticCredentialsProvider;
-import com.amazonaws.auth.BasicAWSCredentials;
-import com.amazonaws.client.builder.AwsClientBuilder;
-import com.amazonaws.services.s3.AmazonS3Client;
-import com.amazonaws.services.lambda.AWSLambda;
-import com.amazonaws.services.lambda.AWSLambdaClientBuilder;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
+import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
+import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.lambda.LambdaClient;
 
+import java.net.URI;
 
 @Configuration
 public class AWSConfig {
 
-	@Value("${cloud.aws.s3.endpoint}")
-	private String endpoint;
-	@Value("${cloud.aws.credentials.access-key}")
-	private String accessKey;
-	@Value("${cloud.aws.credentials.secret-key}")
-	private String secretKey;
-	@Value("${cloud.aws.region.static}")
-	private String region;
+    @Value("${spring.cloud.aws.s3.endpoint:}")
+    private String endpoint;
+    @Value("${spring.cloud.aws.credentials.access-key}")
+    private String accessKey;
+    @Value("${spring.cloud.aws.credentials.secret-key}")
+    private String secretKey;
+    @Value("${spring.cloud.aws.region.static}")
+    private String region;
 
-	@Bean
-	public AmazonS3Client amazonS3Client() {
-		AwsClientBuilder.EndpointConfiguration endpointConfiguration =
-				new AwsClientBuilder.EndpointConfiguration(endpoint, region);
+    @Bean
+    public S3Client s3Client() {
+        AwsBasicCredentials awsCredentials = AwsBasicCredentials.create(accessKey, secretKey);
+        
+        var builder = S3Client.builder()
+                .region(Region.of(region))
+                .credentialsProvider(StaticCredentialsProvider.create(awsCredentials));
+        
+        // LocalStack을 위한 엔드포인트 설정
+        if (endpoint != null && !endpoint.isEmpty()) {
+            builder.endpointOverride(URI.create(endpoint))
+                   .forcePathStyle(true);
+        }
+        
+        return builder.build();
+    }
 
-		return (AmazonS3Client) AmazonS3Client.builder()
-				.withEndpointConfiguration(endpointConfiguration)
-				.withPathStyleAccessEnabled(true)
-				.withCredentials(
-						new AWSStaticCredentialsProvider(new BasicAWSCredentials(accessKey, secretKey)))
-				.build();
-	}
-
-	@Bean
-	public AWSLambda awsLambda() {
-		return AWSLambdaClientBuilder.standard()
-				.withRegion(region)
-				.withCredentials(
-						new AWSStaticCredentialsProvider(new BasicAWSCredentials(accessKey, secretKey)))
-				.build();
-	}
+    @Bean
+    public LambdaClient lambdaClient() {
+        AwsBasicCredentials awsCredentials = AwsBasicCredentials.create(accessKey, secretKey);
+        
+        return LambdaClient.builder()
+                .region(Region.of(region))
+                .credentialsProvider(StaticCredentialsProvider.create(awsCredentials))
+                .build();
+    }
 }

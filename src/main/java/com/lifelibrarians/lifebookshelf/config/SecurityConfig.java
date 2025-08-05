@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -24,7 +24,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 @RequiredArgsConstructor
-@EnableGlobalMethodSecurity(securedEnabled = true, prePostEnabled = true)
+@EnableMethodSecurity(securedEnabled = true, prePostEnabled = true)
 @EnableWebSecurity
 public class SecurityConfig {
 
@@ -38,34 +38,26 @@ public class SecurityConfig {
 
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
-//      @formatter:off
 		return httpSecurity
-				.cors()
-					.configurationSource(corsConfigurationSource())
-				.and()
-				.csrf().disable()
-					.authorizeRequests()
-					.anyRequest().permitAll()
-				.and()
-				.sessionManagement()
-					.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-				.and()
-				.oauth2ResourceServer()
+				.cors(cors -> cors.configurationSource(corsConfigurationSource()))
+				.csrf(csrf -> csrf.disable())
+				.authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
+				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+				.oauth2ResourceServer(oauth2 -> oauth2
 					.bearerTokenResolver(new DefaultBearerTokenResolver())
-					.jwt()
+					.jwt(jwt -> jwt
 						.jwtAuthenticationConverter(jwtAuthenticationConverter)
 						.decoder(jwtDecoder)
 						.authenticationManager(jwtAuthenticationManager)
-					.and()
+					)
 					.accessDeniedHandler(jwtAccessDeniedHandler)
 					.authenticationEntryPoint(jwtAuthenticationEntryPoint)
-				.and()
-				.formLogin().disable()
-					.addFilterAfter(
-							new MemberSessionAuthenticationFilter(), BearerTokenAuthenticationFilter.class
-					)
+				)
+				.formLogin(form -> form.disable())
+				.addFilterAfter(
+					new MemberSessionAuthenticationFilter(), BearerTokenAuthenticationFilter.class
+				)
 				.build();
-//      @formatter:on
 	}
 
 	@Bean

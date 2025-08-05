@@ -2,7 +2,7 @@ package com.lifelibrarians.lifebookshelf.community.book.domain;
 
 import java.util.ArrayList;
 import java.util.List;
-import javax.persistence.*;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

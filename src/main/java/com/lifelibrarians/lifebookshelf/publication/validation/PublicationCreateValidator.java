@@ -1,8 +1,8 @@
 package com.lifelibrarians.lifebookshelf.publication.validation;
 
 import com.lifelibrarians.lifebookshelf.publication.dto.request.PublicationCreateRequestDto;
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 public class PublicationCreateValidator implements
 		ConstraintValidator<PublicationCreateValidation, PublicationCreateRequestDto> {

@@ -18,7 +18,7 @@ import com.lifelibrarians.lifebookshelf.publication.domain.PublishStatus;
 import com.lifelibrarians.lifebookshelf.publication.dto.request.PublicationCreateRequestDto;
 import java.util.ArrayList;
 import java.util.List;
-import javax.persistence.TypedQuery;
+import jakarta.persistence.TypedQuery;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

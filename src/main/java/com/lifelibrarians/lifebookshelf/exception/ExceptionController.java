@@ -5,7 +5,7 @@ import com.lifelibrarians.lifebookshelf.exception.status.ErrorReason.ErrorReason
 import com.lifelibrarians.lifebookshelf.exception.status.ExceptionStatus;
 import com.lifelibrarians.lifebookshelf.exception.status.ValidationExceptionStatusResolver;
 import java.util.Optional;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.http.HttpStatus;
@@ -91,47 +91,39 @@ public class ExceptionController extends ResponseEntityExceptionHandler {
 				.body(status.getErrorReason());
 	}
 
-	@Override
 	protected ResponseEntity<Object> handleExceptionInternal(
 			Exception e, Object body,
 			org.springframework.http.HttpHeaders headers,
-			org.springframework.http.HttpStatus status,
+			org.springframework.http.HttpStatusCode statusCode,
 			org.springframework.web.context.request.WebRequest request) {
 		if (e instanceof BindException) {
 			return handleValidationExceptions((BindException) e);
 		}
 		String requestUri = request.getContextPath();
 		ErrorReasonBuilder errorReasonBuilder = ErrorReason.builder()
-				.statusCode(status.value())
+				.statusCode(statusCode.value())
 				.code("SPRINGMVC")
 				.message(e.getLocalizedMessage());
 		ErrorReason errorReason;
 
-		if (status.is5xxServerError()) {
+		if (statusCode.is5xxServerError()) {
 			// TODO: 프러덕션 환경에서 알림을 보내는 로직을 추가해야 합니다.
 			errorReasonBuilder.message(DEFAULT_SPRING_MVC_ERROR_MESSAGE_VALUE);
 			log.error("[SpringMVCServerError] {}: {} at {}",
-					status.getReasonPhrase(),
+					statusCode.value(),
 					e.getMessage(),
 					requestUri);
 			errorReason = errorReasonBuilder.build();
 			log.error("Exception stack trace: ", e);
-			// discordWebhookErrorSender.sendWebErrorMessage(
-			// DiscordWebErrorMessage.fromWebRequest(
-			// request,
-			// DEFAULT_SPRING_MVC_ERROR_MESSAGE_VALUE,
-			// errorReason.toString()
-			// )
-			// );
 		} else {
 			log.warn("[SpringMVCClientError] {}: {} at {}",
-					status.getReasonPhrase(),
+					statusCode.value(),
 					e.getMessage(),
 					requestUri);
 			errorReason = errorReasonBuilder.build();
 		}
 		return ResponseEntity
-				.status(status)
+				.status(statusCode)
 				.headers(headers)
 				.body(errorReason);
 	}

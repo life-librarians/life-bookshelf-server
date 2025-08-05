@@ -1,7 +1,7 @@
 package com.lifelibrarians.lifebookshelf.publication.domain;
 
 import com.lifelibrarians.lifebookshelf.community.book.domain.Book;
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import lombok.AccessLevel;
 import lombok.Getter;

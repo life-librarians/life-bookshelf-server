@@ -4,7 +4,7 @@ import com.lifelibrarians.lifebookshelf.chapter.domain.Chapter;
 import com.lifelibrarians.lifebookshelf.interview.domain.Interview;
 import com.lifelibrarians.lifebookshelf.member.domain.Member;
 import java.util.List;
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.Set;
 import lombok.AccessLevel;
@@ -53,11 +53,13 @@ public class Autobiography {
 	@OneToMany(mappedBy = "autobiography")
 	private List<Interview> autobiographyInterviews;
 
-	@OneToMany(mappedBy = "chapter")
-	private Set<Interview> chapterInterviews;
+	// chapterInterviews는 Chapter 엔티티에서 관리하므로 제거
+	// @OneToMany(mappedBy = "chapter")
+	// private Set<Interview> chapterInterviews;
 
-	@OneToMany(mappedBy = "member")
-	private Set<Interview> memberInterviews;
+	// memberInterviews는 Member 엔티티에서 관리하므로 제거  
+	// @OneToMany(mappedBy = "member")
+	// private Set<Interview> memberInterviews;
 	/* } 연관 정보 */
 
 	/* 생성자 { */

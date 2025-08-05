@@ -1,6 +1,6 @@
 package com.lifelibrarians.lifebookshelf.member.domain;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
